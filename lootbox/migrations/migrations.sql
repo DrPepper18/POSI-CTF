@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(100) UNIQUE NOT NULL,
+    friendship_code VARCHAR(64) UNIQUE NOT NULL,
+    password VARCHAR(64) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_friendship_code ON users (friendship_code);
+
+CREATE TABLE IF NOT EXISTS friends (
+    id SERIAL PRIMARY KEY,
+    user_a_id SERIAL NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    user_b_id SERIAL NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT friendship UNIQUE (user_a_id, user_b_id)
+);
+
+CREATE TABLE IF NOT EXISTS workspaces (
+    id SERIAL PRIMARY KEY,
+    user_id SERIAL NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    name VARCHAR(255) UNIQUE NOT NULL
+);

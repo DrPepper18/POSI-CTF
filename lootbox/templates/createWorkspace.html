@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/styles/styles.css" />
+    <title>Lootbox</title>
+  </head>
+  <body>
+    <div class="main">
+      <header class="header">
+        <a href="/" class="logo">
+          <img src="/static/icons/logo.svg" alt="icon" width="96" height="96" />
+          <h1>LootBox</h1>
+        </a>
+        <nav class="nav">
+          <a class="nav-button" href="/profile">
+            <img
+              src="/static/icons/user.svg"
+              alt="icon"
+              width="64"
+              height="64"
+            />
+          </a>
+        </nav>
+      </header>
+      <div class="form-wrapper">
+        <form class="form" method="POST" action="/workspaces">
+          <h1 class="form-title">LootBox</h1>
+          <input
+            name="name"
+            type="text"
+            id="workspaceName"
+            required
+            placeholder="Enter workspace name"
+          />
+          {{ if and (ne . "") (gt (len .) 0) }}
+              <span class="error">{{ . }}</span>
+          {{ end }}
+          <button type="submit">SUBMIT</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

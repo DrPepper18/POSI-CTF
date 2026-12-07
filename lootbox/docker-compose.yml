@@ -1,0 +1,24 @@
+services:
+  lootbox:
+    container_name: lootbox
+    build: .
+    restart: always
+    ports:
+      - 8000:8000
+    volumes:
+      - ./data:/data
+    
+  lootbox-db:
+    container_name: lootbox-db
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: lootbox_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d
+  
+volumes:
+  postgres_data:

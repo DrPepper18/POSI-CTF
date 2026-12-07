@@ -1,0 +1,50 @@
+services:
+  petrol-client:
+    container_name: petrol-client
+    depends_on:
+      - petrol-chat
+    build: ./client
+    ports:
+    - '3000:80'
+
+  petrol-chat:
+    container_name: petrol-chat
+    depends_on:
+      - petrol-db
+      - petrol-rabbitmq
+      - petrol-redis
+    build: .
+    restart: always
+
+  petrol-rabbitmq:
+    container_name: petrol-rabbitmq
+    restart: always
+    image: rabbitmq:3.13
+    environment:
+      - RABBITMQ_DEFAULT_USER=user
+      - RABBITMQ_DEFAULT_PASS=pass
+
+  petrol-redis:
+    container_name: petrol-redis
+    image: redis:7-alpine
+    restart: always
+    command: redis-server --port 6379 --save 20 1 --loglevel warning --requirepass pass
+
+  petrol-db:
+    container_name: petrol-db
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: petrol_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pass
+    restart: always
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -U postgres -d petrol_db',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

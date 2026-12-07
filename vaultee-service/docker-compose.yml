@@ -1,0 +1,8 @@
+version: "3"
+services:
+  vaultee:
+    build: .
+    volumes:
+      - ./data:/service/data
+    ports:
+      - "6666:6666"

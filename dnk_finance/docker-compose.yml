@@ -1,0 +1,38 @@
+version: '3'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "2001:2001"
+    restart: on-failure
+    depends_on:
+      - db
+    environment:
+      - MYSQL_HOST=db
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=password
+      - MYSQL_DATABASE=dnk_database
+    volumes:
+      - ./config.json:/app/config.json
+    networks:
+      - dnk_network
+
+  db:
+    image: mysql:8.0-oraclelinux8
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: dnk_database
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./dnk_finance.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - dnk_network
+
+networks:
+  dnk_network:
+
+volumes:
+  db_data:

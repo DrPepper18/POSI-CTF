@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/styles/styles.css" />
+    <title>Lootbox</title>
+  </head>
+  <body>
+    <div class="main">
+      <header class="header">
+        <a href="/" class="logo">
+          <img 
+            src="/static/icons/logo.svg"
+            alt="icon"
+            width="96"
+            height="96"
+          />
+          <h1>LootBox</h1>
+        </a>
+        <nav class="nav">
+          <a class="nav-button" href="/profile">
+            <img src="/static/icons/user.svg" alt="icon" width="64" height="64" />
+          </a>
+        </nav>
+      </header>
+      <div class="wrapper">
+        <div class="workspaces">
+          {{ range $idx, $workspace := . }}
+            <a key="{{ $workspace.ID }}" href="/workspaces/{{ $workspace.ID }}" class="workspace">
+              <span>{{ $workspace.Name }}</span>
+            </a>
+          {{ end }}
+          <a key="create" class="workspace" style="font-size: 36px;" href="/workspaces/create">
+            <span>+</span>
+          <a/>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

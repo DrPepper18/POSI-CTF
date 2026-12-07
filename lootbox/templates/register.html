@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/styles/styles.css" />
+    <title>Lootbox</title>
+  </head>
+  <body>
+    <div class="form-wrapper">
+      <form class="form" method="POST" action="/auth/register">
+        <h1 class="form-title">LootBox</h1>
+        <input
+          name="username"
+          type="text"
+          id="username"
+          placeholder="Enter username"
+          required
+        />
+        <input
+          name="password"
+          type="password"
+          id="password"
+          required
+          placeholder="Enter password"
+        />
+        <input
+          name="repeatedPassword"
+          type="password"
+          id="repeat-password"
+          required
+          placeholder="Repeat password"
+        />
+        {{ if and (ne . "") (gt (len .) 0) }}
+            <span class="error">{{ . }}</span>
+        {{ end }}
+        <button type="submit">SIGN UP</button>
+      </form>
+    </div>
+  </body>
+</html>

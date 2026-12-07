@@ -1,0 +1,10 @@
+{
+    "database": {
+        "type": "mysql",
+        "host": "db", 
+        "user": "root",
+        "password": "password",
+        "dbname": "dnk_finance"
+    },
+    "team_secret": "0451"
+}

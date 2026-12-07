@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/styles/styles.css" />
+    <title>Lootbox</title>
+  </head>
+  <body>
+    <div class="main">
+      <header class="header">
+        <a href="/" class="logo">
+          <img src="/static/icons/logo.svg" alt="icon" width="96" height="96" />
+          <h1>LootBox</h1>
+        </a>
+        <nav class="nav">
+          <a class="nav-button" href="/profile">
+            <img
+              src="/static/icons/user.svg"
+              alt="icon"
+              width="64"
+              height="64"
+            />
+          </a>
+        </nav>
+      </header>
+      <div class="wrapper">
+        <h1>{{ .Name }}</h1>
+        <form class="form" action="/workspaces/{{ .ID }}/upload" method="post" enctype="multipart/form-data">
+          <h1>Upload file</h1>
+          <input type="file" name="file"/>
+          <button type="submit">Upload</button>
+        </form>
+        <h1>Files:</h1>
+        <div class="files">
+          {{ $workspaceID := .ID }}
+          {{ range $idx, $file := .Files }}
+          <div class="file">
+            <span>{{ $file }}</span>
+            <a href="/workspaces/{{ $workspaceID }}/files/{{ $file }}">
+              <img
+                src="/static/icons/download.svg"
+                alt="icon"
+                width="32"
+                height="32"
+              />
+            </a>
+          </div>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

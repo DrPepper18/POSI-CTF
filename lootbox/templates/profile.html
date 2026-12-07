@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/styles/styles.css" />
+    <title>Lootbox</title>
+  </head>
+  <body>
+    <div class="main">
+      <header class="header">
+        <a href="/" class="logo">
+          <img src="/static/icons/logo.svg" alt="icon" width="96" height="96" />
+          <h1>LootBox</h1>
+        </a>
+        <nav class="nav">
+          <a class="nav-button" href="/profile">
+            <img
+              src="/static/icons/user.svg"
+              alt="icon"
+              width="64"
+              height="64"
+            />
+          </a>
+        </nav>
+      </header>
+      <div class="wrapper">
+        <div class="profile">
+          <div id="profile-container" class="container">
+            <h1>Your profile</h1>
+            <div class="container">
+              <span>ID %d</span>
+              <span>Username %s</span>
+              <div>
+              <span>Your friendship code: </span>
+              <span class="friendship-code">%s</span>
+              </div>
+            </div>
+          </div>
+          <div class="container">
+            <h1>Your friends</h1>
+            <div class="container">
+              {{ range $idx, $friend := .Friends }}
+                <span class="record">{{ $friend }}</span>
+              {{ end }}
+            </div>
+          </div>
+        </div>
+        <form class="form" method="POST" action="/users">
+          <h1>Add friend</h1>
+          <input type="text" name="friendshipCode" id="friend-code" placeholder="Enter friendship code" />
+          <button type="submit">Add friend</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
